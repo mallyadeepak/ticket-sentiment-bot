@@ -55,7 +55,7 @@ class VolumeDimension(BaseDimension):
         """Calculate volume metrics using yfinance."""
         try:
             stock = yf.Ticker(ticker)
-            hist = stock.history(period=f"{self.settings.technical_lookback_days}d")
+            hist = stock.history(period="5d", interval="1m")
 
             if hist.empty or len(hist) < 5:
                 return None

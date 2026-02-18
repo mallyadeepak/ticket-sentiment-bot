@@ -115,7 +115,7 @@ class OptionsDimension(BaseDimension):
             implied_volatility = float(np.mean(implied_vols)) if implied_vols else None
 
             # Calculate historical volatility (20-day)
-            hist = stock.history(period="30d")
+            hist = stock.history(period="5d", interval="1m")
             historical_volatility = None
             if not hist.empty and len(hist) >= 20:
                 returns = np.log(hist["Close"] / hist["Close"].shift(1)).dropna()
